@@ -26,7 +26,9 @@ export UUID WS_PATH PORT
 envsubst '${UUID} ${WS_PATH}' < /etc/xray/config.json.template > /etc/xray/config.json
 envsubst '${PORT} ${WS_PATH}' < /etc/nginx/nginx.conf.template > /etc/nginx/conf.d/default.conf
 
-xray run -test -config /etc/xray/config.json
+# Check Nginx configuration before starting the services. Avoid running Xray's
+# test mode here: it can open the configured inbound socket in the container,
+# colliding with the real Xray process on some builds.
 nginx -t
 
 xray run -config /etc/xray/config.json &
