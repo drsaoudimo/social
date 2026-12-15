@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: vless-ws
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: UUID
+        sync: false
+      - key: WS_PATH
+        value: /@pycorav1
